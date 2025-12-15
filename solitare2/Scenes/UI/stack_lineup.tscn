@@ -1,0 +1,9 @@
+[gd_scene format=3 uid="uid://bmunknvkrblrw"]
+
+[node name="StackLineup" type="HBoxContainer"]
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2

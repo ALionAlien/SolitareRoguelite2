@@ -1,0 +1,119 @@
+[gd_scene load_steps=11 format=3 uid="uid://d2qk0br0iubas"]
+
+[ext_resource type="Script" uid="uid://wmhilo8ylxr4" path="res://Scenes/game_scene.gd" id="1_eqhe0"]
+[ext_resource type="PackedScene" uid="uid://dc27ppsjs4hd5" path="res://Card/CardScene.tscn" id="2_k77ap"]
+[ext_resource type="Texture2D" uid="uid://ctwkagj50e4l0" path="res://Assets/Textures/eqn-dungeon.jpg" id="2_kilg5"]
+[ext_resource type="PackedScene" uid="uid://bmunknvkrblrw" path="res://Scenes/UI/stack_lineup.tscn" id="2_lg2j6"]
+[ext_resource type="Script" uid="uid://c6x4m0si05rth" path="res://Classes/mouse_manager.gd" id="3_haeiw"]
+[ext_resource type="PackedScene" uid="uid://c84231ksxshww" path="res://Scenes/UI/EnemyZoneHolder.tscn" id="4_hvuor"]
+[ext_resource type="PackedScene" uid="uid://b26klsgca66fy" path="res://Scenes/UI/enemy_lineup.tscn" id="5_x6js8"]
+[ext_resource type="PackedScene" uid="uid://whns0bt3ryx4" path="res://Scenes/UI/zone_holder.tscn" id="6_i2arf"]
+
+[sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x6js8"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kilg5"]
+bg_color = Color(0.259294, 0.259294, 0.259294, 1)
+
+[node name="GameScene" type="Node2D"]
+script = ExtResource("1_eqhe0")
+
+[node name="Camera2D" type="Camera2D" parent="."]
+anchor_mode = 0
+
+[node name="CanvasLayer" type="CanvasLayer" parent="."]
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="CanvasLayer"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="Panel2" type="PanelContainer" parent="CanvasLayer/VBoxContainer2"]
+custom_minimum_size = Vector2(0, 27.32)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer2/Panel2"]
+layout_mode = 2
+theme_override_constants/margin_left = 5
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="Panel" type="PanelContainer" parent="CanvasLayer/VBoxContainer2"]
+custom_minimum_size = Vector2(50.23, 145.645)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HSplitContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer2/Panel"]
+custom_minimum_size = Vector2(0, 463.475)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="Panel2" type="PanelContainer" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/panel = SubResource("StyleBoxEmpty_x6js8")
+
+[node name="StackLineup" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2" instance=ExtResource("2_lg2j6")]
+layout_mode = 2
+alignment = 1
+
+[node name="ZoneHolder" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup" instance=ExtResource("6_i2arf")]
+layout_mode = 2
+size_flags_horizontal = 1
+
+[node name="CardScene" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup/ZoneHolder" instance=ExtResource("2_k77ap")]
+position = Vector2(644, 520)
+
+[node name="CardScene2" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup/ZoneHolder" instance=ExtResource("2_k77ap")]
+position = Vector2(338, 463)
+
+[node name="CardScene3" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup/ZoneHolder" instance=ExtResource("2_k77ap")]
+position = Vector2(429.5, 275)
+
+[node name="CardScene4" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup/ZoneHolder" instance=ExtResource("2_k77ap")]
+position = Vector2(147, 460)
+
+[node name="CardScene5" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup/ZoneHolder" instance=ExtResource("2_k77ap")]
+position = Vector2(782, 368)
+
+[node name="ZoneHolder2" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup" instance=ExtResource("6_i2arf")]
+layout_mode = 2
+size_flags_horizontal = 1
+
+[node name="ZoneHolder4" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup" instance=ExtResource("6_i2arf")]
+layout_mode = 2
+size_flags_horizontal = 1
+
+[node name="ZoneHolder5" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup" instance=ExtResource("6_i2arf")]
+layout_mode = 2
+size_flags_horizontal = 1
+
+[node name="Panel" type="PanelContainer" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer"]
+layout_mode = 2
+mouse_filter = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_kilg5")
+
+[node name="EnemyLineup" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel" instance=ExtResource("5_x6js8")]
+layout_mode = 2
+
+[node name="NemyZoneHolder2" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel/EnemyLineup" instance=ExtResource("4_hvuor")]
+layout_mode = 2
+
+[node name="NemyZoneHolder3" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel/EnemyLineup" instance=ExtResource("4_hvuor")]
+layout_mode = 2
+
+[node name="NemyZoneHolder4" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel/EnemyLineup" instance=ExtResource("4_hvuor")]
+layout_mode = 2
+
+[node name="CardManager" type="Node2D" parent="."]
+script = ExtResource("3_haeiw")
+metadata/_custom_type_script = "uid://c6x4m0si05rth"
+
+[node name="Sprite2D" type="Sprite2D" parent="."]
+position = Vector2(-335.409, -189)
+scale = Vector2(1.38592, 1.38592)
+texture = ExtResource("2_kilg5")
+centered = false

@@ -1,0 +1,89 @@
+[gd_scene load_steps=8 format=3 uid="uid://bcfsl0q7pxmup"]
+
+[ext_resource type="Shader" uid="uid://y15wh5w11adu" path="res://Resources/CardShader.gdshader" id="1_olpog"]
+[ext_resource type="Script" uid="uid://dpu4awijkit5" path="res://Classes/card_visuals.gd" id="2_5w2xo"]
+[ext_resource type="Script" uid="uid://dlpqdoypijbuo" path="res://Classes/background_class.gd" id="3_5w2xo"]
+[ext_resource type="Shape2D" uid="uid://dye4j1iq8fian" path="res://Resources/CardShape.tres" id="4_3rj6t"]
+[ext_resource type="Texture2D" uid="uid://iudye8kyy225" path="res://Assets/Textures/CardTextures/CardFrontTexture.png" id="5_3rj6t"]
+
+[sub_resource type="ShaderMaterial" id="ShaderMaterial_yuin6"]
+resource_local_to_scene = true
+shader = ExtResource("1_olpog")
+shader_parameter/cull_backface = false
+shader_parameter/use_front = true
+shader_parameter/fov = 60.0
+shader_parameter/rot_y_deg = 0.0
+shader_parameter/rot_x_deg = 0.0
+shader_parameter/inset = 0.0
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3rj6t"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+
+[node name="CardVisual" type="SubViewportContainer"]
+material = SubResource("ShaderMaterial_yuin6")
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -121.0
+offset_top = -143.5
+offset_right = 121.0
+offset_bottom = 143.5
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("2_5w2xo")
+simulated_camera_fov = 60.0
+metadata/_custom_type_script = "uid://dpu4awijkit5"
+
+[node name="SubViewport" type="SubViewport" parent="."]
+transparent_bg = true
+handle_input_locally = false
+size = Vector2i(242, 287)
+render_target_update_mode = 4
+
+[node name="CardBackground" type="Panel" parent="SubViewport"]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -58.28
+offset_top = -89.4225
+offset_right = 58.28
+offset_bottom = 89.4225
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_3rj6t")
+script = ExtResource("3_5w2xo")
+shape = ExtResource("4_3rj6t")
+metadata/_custom_type_script = "uid://dlpqdoypijbuo"
+
+[node name="BackgroundArt" type="TextureRect" parent="SubViewport/CardBackground"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("5_3rj6t")
+expand_mode = 5
+
+[node name="MarginContainer" type="MarginContainer" parent="SubViewport/CardBackground/BackgroundArt"]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 9
+theme_override_constants/margin_top = 5
+theme_override_constants/margin_right = 5
+theme_override_constants/margin_bottom = 5
+
+[node name="RankLabel" type="Label" parent="SubViewport/CardBackground/BackgroundArt/MarginContainer"]
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 0
+theme_override_font_sizes/font_size = 10
+text = "zdbsv"

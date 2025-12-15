@@ -1,0 +1,31 @@
+[gd_scene load_steps=2 format=3 uid="uid://whns0bt3ryx4"]
+
+[ext_resource type="PackedScene" uid="uid://dm56iekr2l361" path="res://Scenes/UI/stack_zone.tscn" id="1_t5bix"]
+
+[node name="ZoneHolder" type="Control"]
+custom_minimum_size = Vector2(139.645, 233.195)
+layout_mode = 3
+anchors_preset = 13
+anchor_left = 0.5
+anchor_right = 0.5
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 1
+
+[node name="in_between" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_top = 125
+
+[node name="Control" type="Control" parent="in_between"]
+layout_mode = 2
+size_flags_horizontal = 4
+mouse_filter = 1
+
+[node name="StackZone" parent="in_between/Control" instance=ExtResource("1_t5bix")]
+position = Vector2(0, -12)
