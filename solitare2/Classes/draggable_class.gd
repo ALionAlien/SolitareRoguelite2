@@ -9,12 +9,12 @@ var return_speed : float = 0.25
 var drop_ignore_list : Array[Droppable]
 var hover_target : Droppable = null : 
 	set(value):
-		update_hover_targets(hover_target, value)
-		hover_target = value
+		if hover_target != value:
+			update_hover_targets(hover_target, value)
+			hover_target = value
 var click_check : float = 0
 var click_check_threashold : float = 1.16
 var click_position : Vector2 = Vector2.ZERO
-
 
 func _ready():
 	update_data()
@@ -26,14 +26,11 @@ func _process(delta)->void:
 	#update position if dragging
 	if is_dragging:
 		hover_check()
-		global_position = lerp(global_position,get_global_mouse_position() - click_position, 0.98)
+		global_position = lerp(global_position,get_global_mouse_position() - (click_position * global_scale), 0.98)
 	else:
 		position = lerp(position, return_position, return_speed)
 
 func clicked()->void:
-	pass
-
-func drag_entered()->void:
 	pass
 
 func drag_exited()->void:
@@ -46,7 +43,9 @@ func drag_exited()->void:
 	#reset hover target and other data
 	if hover_target != null:
 		hover_target = null
-	z_index = 0
+	
+	if get_parent():
+		global_scale = get_parent().global_scale
 	is_dragging = false
 	update_data()
 
@@ -78,16 +77,37 @@ func hover_check()->void:
 			if node is Droppable and !drop_ignore_list.has(node):
 				var current_rect : Rect2 = get_rect2_from_collision(node.shape_owner_get_owner(0))
 				var overlap = get_overlap_area(self_rect, current_rect)
-				areas_sorted.append({"node":node,"overlap":overlap})
-	#update hover target
+				areas_sorted.append({"node":node,"overlap":overlap, "width":(current_rect.get_area()*node.global_scale).x})
+	#sort by area
 	if areas_sorted.size() > 0:
-		areas_sorted.sort_custom(sort)
+		#store largest area
+		areas_sorted.sort_custom(sort_by_width)
+		var largest_width : float = areas_sorted[-1]["width"]
+		#remove all with smaller width
+		for object in areas_sorted:
+			if object["width"] < (largest_width-100): #100 is for some margin of error with equal size boxes
+				areas_sorted.erase(object)
+		#sort remaining by overlap size
+		areas_sorted.sort_custom(sort_by_overlap)
+		#update hover target
 		if hover_target != areas_sorted[-1]["node"]:
 			hover_target = areas_sorted[-1]["node"]
 	elif hover_target != null:
 		hover_target = null
 	#print(hover_target)
 	return
+
+#sort by area
+func sort_by_width(a, b)->bool:
+	if a["width"] < b["width"]:
+		return true
+	return false
+
+#sort by overlap
+func sort_by_overlap(a, b)->bool:
+	if a["overlap"] < b["overlap"]:
+		return true
+	return false
 
 func update_data()->void:
 	pass
@@ -117,12 +137,6 @@ func get_overlap_area(rect1: Rect2, rect2: Rect2) -> float:
 	else:
 		return 0.0 # No overlap
 
-#basic sorting function
-func sort(a, b)->bool:
-	if a["overlap"] < b["overlap"]:
-		return true
-	return false
-
 func update_ignore_list()->void:
 	pass
 
@@ -132,6 +146,11 @@ func update_hover_targets(old_target : Droppable, new_target : Droppable)->void:
 		old_target.hover_exited.emit()
 	if new_target is Droppable and new_target.has_signal("hover_entered"):
 		new_target.hover_entered.emit()
+		#update the scale of dragging card when hover target changes
+		if new_target.get_parent() is Card:
+			global_scale = new_target.get_parent().global_scale
+		elif new_target is StackZone:
+			global_scale = new_target.global_scale
 
 #creates an array of all nested children
 func get_all_children(node)->Array:

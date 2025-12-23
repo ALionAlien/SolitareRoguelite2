@@ -4,22 +4,23 @@
 [ext_resource type="Script" uid="uid://dpu4awijkit5" path="res://Classes/card_visuals.gd" id="2_5w2xo"]
 [ext_resource type="Script" uid="uid://dlpqdoypijbuo" path="res://Classes/background_class.gd" id="3_5w2xo"]
 [ext_resource type="Shape2D" uid="uid://dye4j1iq8fian" path="res://Resources/CardShape.tres" id="4_3rj6t"]
-[ext_resource type="Texture2D" uid="uid://iudye8kyy225" path="res://Assets/Textures/CardTextures/CardFrontTexture.png" id="5_3rj6t"]
+[ext_resource type="Texture2D" uid="uid://dn6p6s3j3mxyj" path="res://Assets/Textures/CardTextures/CardBackTexture.png" id="5_3rj6t"]
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_yuin6"]
 resource_local_to_scene = true
 shader = ExtResource("1_olpog")
 shader_parameter/cull_backface = false
-shader_parameter/use_front = true
+shader_parameter/use_front = false
 shader_parameter/fov = 60.0
-shader_parameter/rot_y_deg = 0.0
+shader_parameter/rot_y_deg = 180.0
 shader_parameter/rot_x_deg = 0.0
 shader_parameter/inset = 0.0
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_3rj6t"]
 bg_color = Color(0.6, 0.6, 0.6, 0)
 
-[node name="CardVisual" type="SubViewportContainer"]
+[node name="CardVisual" type="SubViewportContainer" node_paths=PackedStringArray("card_label", "background")]
+texture_filter = 1
 material = SubResource("ShaderMaterial_yuin6")
 anchors_preset = 8
 anchor_left = 0.5
@@ -33,6 +34,8 @@ offset_bottom = 143.5
 grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("2_5w2xo")
+card_label = NodePath("SubViewport/CardBackground/BackgroundArt/MarginContainer/RankLabel")
+background = NodePath("SubViewport/CardBackground/BackgroundArt")
 simulated_camera_fov = 60.0
 metadata/_custom_type_script = "uid://dpu4awijkit5"
 
@@ -70,6 +73,7 @@ texture = ExtResource("5_3rj6t")
 expand_mode = 5
 
 [node name="MarginContainer" type="MarginContainer" parent="SubViewport/CardBackground/BackgroundArt"]
+visible = false
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -86,4 +90,3 @@ layout_mode = 2
 size_flags_horizontal = 0
 size_flags_vertical = 0
 theme_override_font_sizes/font_size = 10
-text = "zdbsv"

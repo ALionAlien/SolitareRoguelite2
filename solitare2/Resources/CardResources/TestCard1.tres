@@ -5,12 +5,12 @@
 [resource]
 script = ExtResource("1_7mx81")
 blue = true
-red = false
-green = true
+red = true
+orange = false
+green = false
 purple = false
-white = true
+white = false
 black = false
 damage = 1
 damage_buff = 0
-test_get = false
 metadata/_custom_type_script = "uid://bow68rggu8hms"

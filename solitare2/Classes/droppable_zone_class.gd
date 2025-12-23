@@ -12,6 +12,6 @@ func emit_all():
 func get_bottom_card()->Card:
 	for child in get_children():
 		if child is Card:
-			if !child.is_dragging:
+			if !child.is_dragging or (child.click_check >= 1.0 and child.click_check < child.click_check_threashold):
 				return child.get_bottom_card()
 	return null

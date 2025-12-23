@@ -1,9 +1,12 @@
-[gd_scene format=3 uid="uid://bmunknvkrblrw"]
+[gd_scene load_steps=2 format=3 uid="uid://bmunknvkrblrw"]
+
+[ext_resource type="Script" uid="uid://yqx55upl57dj" path="res://Scenes/UI/stack_lineup_class.gd" id="1_kofsl"]
 
 [node name="StackLineup" type="HBoxContainer"]
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+alignment = 1
+script = ExtResource("1_kofsl")

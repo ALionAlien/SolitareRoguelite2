@@ -1,13 +1,10 @@
-[gd_scene load_steps=11 format=3 uid="uid://d2qk0br0iubas"]
+[gd_scene load_steps=8 format=3 uid="uid://d2qk0br0iubas"]
 
 [ext_resource type="Script" uid="uid://wmhilo8ylxr4" path="res://Scenes/game_scene.gd" id="1_eqhe0"]
-[ext_resource type="PackedScene" uid="uid://dc27ppsjs4hd5" path="res://Card/CardScene.tscn" id="2_k77ap"]
 [ext_resource type="Texture2D" uid="uid://ctwkagj50e4l0" path="res://Assets/Textures/eqn-dungeon.jpg" id="2_kilg5"]
-[ext_resource type="PackedScene" uid="uid://bmunknvkrblrw" path="res://Scenes/UI/stack_lineup.tscn" id="2_lg2j6"]
+[ext_resource type="Script" uid="uid://tekjctu1umeg" path="res://Scenes/FriendlyStackZoneLineup.gd" id="2_lohlh"]
 [ext_resource type="Script" uid="uid://c6x4m0si05rth" path="res://Classes/mouse_manager.gd" id="3_haeiw"]
-[ext_resource type="PackedScene" uid="uid://c84231ksxshww" path="res://Scenes/UI/EnemyZoneHolder.tscn" id="4_hvuor"]
-[ext_resource type="PackedScene" uid="uid://b26klsgca66fy" path="res://Scenes/UI/enemy_lineup.tscn" id="5_x6js8"]
-[ext_resource type="PackedScene" uid="uid://whns0bt3ryx4" path="res://Scenes/UI/zone_holder.tscn" id="6_i2arf"]
+[ext_resource type="Script" uid="uid://b4j8pn7r35hhg" path="res://Scenes/EnemyStackZoneLineup.gd" id="3_kilg5"]
 
 [sub_resource type="StyleBoxEmpty" id="StyleBoxEmpty_x6js8"]
 
@@ -56,57 +53,55 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/panel = SubResource("StyleBoxEmpty_x6js8")
 
-[node name="StackLineup" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2" instance=ExtResource("2_lg2j6")]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2"]
 layout_mode = 2
-alignment = 1
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_right = 20
 
-[node name="ZoneHolder" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup" instance=ExtResource("6_i2arf")]
+[node name="FriendlyStackZoneLineup" type="HBoxContainer" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/MarginContainer"]
 layout_mode = 2
-size_flags_horizontal = 1
-
-[node name="CardScene" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup/ZoneHolder" instance=ExtResource("2_k77ap")]
-position = Vector2(644, 520)
-
-[node name="CardScene2" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup/ZoneHolder" instance=ExtResource("2_k77ap")]
-position = Vector2(338, 463)
-
-[node name="CardScene3" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup/ZoneHolder" instance=ExtResource("2_k77ap")]
-position = Vector2(429.5, 275)
-
-[node name="CardScene4" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup/ZoneHolder" instance=ExtResource("2_k77ap")]
-position = Vector2(147, 460)
-
-[node name="CardScene5" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup/ZoneHolder" instance=ExtResource("2_k77ap")]
-position = Vector2(782, 368)
-
-[node name="ZoneHolder2" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup" instance=ExtResource("6_i2arf")]
-layout_mode = 2
-size_flags_horizontal = 1
-
-[node name="ZoneHolder4" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup" instance=ExtResource("6_i2arf")]
-layout_mode = 2
-size_flags_horizontal = 1
-
-[node name="ZoneHolder5" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/StackLineup" instance=ExtResource("6_i2arf")]
-layout_mode = 2
-size_flags_horizontal = 1
+script = ExtResource("2_lohlh")
+metadata/_custom_type_script = "uid://yqx55upl57dj"
 
 [node name="Panel" type="PanelContainer" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer"]
 layout_mode = 2
+size_flags_horizontal = 3
 mouse_filter = 2
 theme_override_styles/panel = SubResource("StyleBoxFlat_kilg5")
 
-[node name="EnemyLineup" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel" instance=ExtResource("5_x6js8")]
+[node name="MarginContainer" type="MarginContainer" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel"]
 layout_mode = 2
 
-[node name="NemyZoneHolder2" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel/EnemyLineup" instance=ExtResource("4_hvuor")]
+[node name="EnemyStackZoneLineup" type="HBoxContainer" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel/MarginContainer"]
+layout_mode = 2
+script = ExtResource("3_kilg5")
+metadata/_custom_type_script = "uid://yqx55upl57dj"
+
+[node name="PanelContainer" type="PanelContainer" parent="CanvasLayer/VBoxContainer2"]
 layout_mode = 2
 
-[node name="NemyZoneHolder3" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel/EnemyLineup" instance=ExtResource("4_hvuor")]
+[node name="HBoxContainer" type="HBoxContainer" parent="CanvasLayer/VBoxContainer2/PanelContainer"]
 layout_mode = 2
+theme_override_constants/separation = 60
 
-[node name="NemyZoneHolder4" parent="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel/EnemyLineup" instance=ExtResource("4_hvuor")]
+[node name="AddStack" type="Button" parent="CanvasLayer/VBoxContainer2/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
 layout_mode = 2
+text = "Add Card Stack"
+
+[node name="AddCard" type="Button" parent="CanvasLayer/VBoxContainer2/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Add a Card"
+
+[node name="AddEnemyStack" type="Button" parent="CanvasLayer/VBoxContainer2/PanelContainer/HBoxContainer"]
+custom_minimum_size = Vector2(0, 50)
+layout_mode = 2
+text = "Add Enemy Stack"
+
+[node name="Button" type="Button" parent="CanvasLayer/VBoxContainer2/PanelContainer/HBoxContainer"]
+layout_mode = 2
+text = "Flip Bottom Row"
 
 [node name="CardManager" type="Node2D" parent="."]
 script = ExtResource("3_haeiw")
@@ -117,3 +112,8 @@ position = Vector2(-335.409, -189)
 scale = Vector2(1.38592, 1.38592)
 texture = ExtResource("2_kilg5")
 centered = false
+
+[connection signal="pressed" from="CanvasLayer/VBoxContainer2/PanelContainer/HBoxContainer/AddStack" to="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/MarginContainer/FriendlyStackZoneLineup" method="_on_add_stack_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer2/PanelContainer/HBoxContainer/AddCard" to="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/MarginContainer/FriendlyStackZoneLineup" method="_on_add_card_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer2/PanelContainer/HBoxContainer/AddEnemyStack" to="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel/MarginContainer/EnemyStackZoneLineup" method="_on_add_enemy_stack_pressed"]
+[connection signal="pressed" from="CanvasLayer/VBoxContainer2/PanelContainer/HBoxContainer/Button" to="CanvasLayer/VBoxContainer2/Panel/HSplitContainer/Panel2/MarginContainer/FriendlyStackZoneLineup" method="_on_button_pressed"]

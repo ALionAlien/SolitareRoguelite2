@@ -1,11 +1,12 @@
-[gd_scene load_steps=7 format=3 uid="uid://dc27ppsjs4hd5"]
+[gd_scene load_steps=8 format=3 uid="uid://dc27ppsjs4hd5"]
 
 [ext_resource type="Script" uid="uid://bdu1jgfk5rbry" path="res://Card/card_scene.gd" id="1_833ip"]
 [ext_resource type="PackedScene" uid="uid://bcfsl0q7pxmup" path="res://card_visual.tscn" id="2_7ujh4"]
+[ext_resource type="Script" uid="uid://beyxe2cb2k7tl" path="res://Card/scale_manager.gd" id="2_bnmfe"]
 [ext_resource type="Shape2D" uid="uid://dye4j1iq8fian" path="res://Resources/CardShape.tres" id="3_7ujh4"]
 [ext_resource type="Script" uid="uid://dox3uvwlby1rb" path="res://Classes/droppable_zone_class.gd" id="3_833ip"]
 
-[sub_resource type="Shader" id="Shader_7ujh4"]
+[sub_resource type="Shader" id="Shader_bnmfe"]
 resource_local_to_scene = true
 code = "/// Faux 3D Perspective Shader for 2D CanvasItems in Godot.
 /// By CodeVogel (https://codevogel.com), based on Hei's '2D-perspective' shader (https://godotshaders.com/shader/2d-perspective/)
@@ -72,20 +73,28 @@ void fragment() {
 
 [sub_resource type="ShaderMaterial" id="ShaderMaterial_bnmfe"]
 resource_local_to_scene = true
-shader = SubResource("Shader_7ujh4")
+shader = SubResource("Shader_bnmfe")
 shader_parameter/cull_backface = false
-shader_parameter/use_front = true
-shader_parameter/fov = 33.0
-shader_parameter/rot_y_deg = 0.0
+shader_parameter/use_front = false
+shader_parameter/fov = 60.0
+shader_parameter/rot_y_deg = 180.0
 shader_parameter/rot_x_deg = 0.0
 shader_parameter/inset = 0.0
 
 [node name="CardScene" type="Area2D" node_paths=PackedStringArray("visual")]
 script = ExtResource("1_833ip")
-visual = NodePath("CardVisual")
+visual = NodePath("ScaleController/CardVisual")
 metadata/_custom_type_script = "uid://dtu16lqa6gjxi"
 
-[node name="CardVisual" parent="." instance=ExtResource("2_7ujh4")]
+[node name="Scale_manager" type="RemoteTransform2D" parent="."]
+remote_path = NodePath("../ScaleController")
+update_scale = false
+script = ExtResource("2_bnmfe")
+
+[node name="ScaleController" type="Node2D" parent="."]
+top_level = true
+
+[node name="CardVisual" parent="ScaleController" instance=ExtResource("2_7ujh4")]
 material = SubResource("ShaderMaterial_bnmfe")
 pivot_offset = Vector2(121, 143.5)
 
@@ -98,29 +107,3 @@ shape = ExtResource("3_7ujh4")
 
 [node name="CollisionShape2D2" type="CollisionShape2D" parent="."]
 shape = ExtResource("3_7ujh4")
-
-[node name="Panel" type="VBoxContainer" parent="."]
-visible = false
-z_index = 10
-offset_left = 55.0
-offset_top = -64.0
-offset_right = 254.0
-offset_bottom = 359.0
-mouse_filter = 2
-
-[node name="PanelContainer" type="PanelContainer" parent="Panel"]
-visible = false
-layout_mode = 2
-
-[node name="MarginContainer" type="MarginContainer" parent="Panel/PanelContainer"]
-visible = false
-layout_mode = 2
-theme_override_constants/margin_left = 5
-theme_override_constants/margin_top = 5
-theme_override_constants/margin_right = 5
-theme_override_constants/margin_bottom = 5
-
-[node name="Label" type="Label" parent="Panel/PanelContainer/MarginContainer"]
-visible = false
-layout_mode = 2
-text = "svsfvdsvf"

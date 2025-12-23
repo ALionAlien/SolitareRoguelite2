@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://coeeut3xfeufn"]
 
-[ext_resource type="Script" uid="uid://dmbbflac61270" path="res://Scenes/UI/enemy_zone_class.gd" id="1_jn14p"]
+[ext_resource type="Script" uid="uid://dmbbflac61270" path="res://Scenes/UI/enemy_zone.gd" id="1_jn14p"]
 [ext_resource type="Shape2D" uid="uid://dye4j1iq8fian" path="res://Resources/CardShape.tres" id="2_mnf0y"]
 [ext_resource type="Script" uid="uid://dlpqdoypijbuo" path="res://Classes/background_class.gd" id="3_852h7"]
 

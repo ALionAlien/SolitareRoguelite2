@@ -1,6 +1,6 @@
 [gd_scene load_steps=5 format=3 uid="uid://dm56iekr2l361"]
 
-[ext_resource type="Script" uid="uid://c2pjxdvb05esl" path="res://Scenes/UI/stack_zone.gd" id="1_cuj5u"]
+[ext_resource type="Script" uid="uid://c2pjxdvb05esl" path="res://Scenes/UI/stack_zone_class.gd" id="1_cuj5u"]
 [ext_resource type="Shape2D" uid="uid://dye4j1iq8fian" path="res://Resources/CardShape.tres" id="2_qu4eq"]
 [ext_resource type="Script" uid="uid://dlpqdoypijbuo" path="res://Classes/background_class.gd" id="3_a1who"]
 

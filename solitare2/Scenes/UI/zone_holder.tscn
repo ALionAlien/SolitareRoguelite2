@@ -1,17 +1,22 @@
-[gd_scene load_steps=2 format=3 uid="uid://whns0bt3ryx4"]
+[gd_scene load_steps=3 format=3 uid="uid://whns0bt3ryx4"]
 
+[ext_resource type="Script" uid="uid://cuagq8jxtnsat" path="res://Scenes/UI/zone_holder.gd" id="1_qqobn"]
 [ext_resource type="PackedScene" uid="uid://dm56iekr2l361" path="res://Scenes/UI/stack_zone.tscn" id="1_t5bix"]
 
-[node name="ZoneHolder" type="Control"]
-custom_minimum_size = Vector2(139.645, 233.195)
+[node name="ZoneHolder" type="Control" node_paths=PackedStringArray("zone", "margin")]
 layout_mode = 3
-anchors_preset = 13
-anchor_left = 0.5
-anchor_right = 0.5
+anchors_preset = 15
+anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
 mouse_filter = 1
+script = ExtResource("1_qqobn")
+zone = NodePath("in_between/CardPositioner/StackZone")
+margin = NodePath("in_between")
+metadata/_custom_type_script = "uid://cuagq8jxtnsat"
 
 [node name="in_between" type="MarginContainer" parent="."]
 layout_mode = 1
@@ -21,11 +26,19 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_top = 125
+theme_override_constants/margin_bottom = 100
 
-[node name="Control" type="Control" parent="in_between"]
+[node name="CardResizer" type="Panel" parent="in_between"]
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="CardPositioner" type="Control" parent="in_between"]
 layout_mode = 2
 size_flags_horizontal = 4
-mouse_filter = 1
+size_flags_vertical = 0
 
-[node name="StackZone" parent="in_between/Control" instance=ExtResource("1_t5bix")]
-position = Vector2(0, -12)
+[node name="StackZone" parent="in_between/CardPositioner" instance=ExtResource("1_t5bix")]
+
+[connection signal="resized" from="." to="." method="_on_resized"]
+[connection signal="property_list_changed" from="in_between/CardResizer" to="in_between/CardResizer" method="_on_property_list_changed"]
+[connection signal="stack_changed" from="in_between/CardPositioner/StackZone" to="." method="_on_stack_zone_stack_changed"]

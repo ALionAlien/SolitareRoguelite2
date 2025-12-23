@@ -4,6 +4,8 @@
 extends SubViewportContainer
 class_name CardVisual
 
+@export var card_label : Label
+
 @export var front_art: Texture2D = preload("res://Assets/Textures/CardTextures/CardFrontTexture.png"):
 	set(value):
 		front_art = value
@@ -12,16 +14,16 @@ class_name CardVisual
 	set(value):
 		back_art = value
 		_refresh()
-@export var cull_backface: bool = false
+@export var background : TextureRect
 
+@export var cull_backface: bool = false
 @onready var art_texture_rect: TextureRect = $SubViewport/CardBackground/BackgroundArt
 @onready var card_contents: Control = $SubViewport/CardBackground/BackgroundArt/MarginContainer
-
 @export_range(1, 120, 1) var simulated_camera_fov: float = 33:
 	set(value):
 		simulated_camera_fov = value
 		_refresh()
-@export_range(-360, 360, 1) var rotation_y: float = 0.0:
+@export_range(-360, 360, 1) var rotation_y: float = 180.0:
 	set(value):
 		rotation_y = value
 		_refresh()

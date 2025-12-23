@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://b26klsgca66fy"]
+[gd_scene format=3 uid="uid://da6g15p6d5p4t"]
 
 [node name="EnemyLineup" type="HBoxContainer"]
 custom_minimum_size = Vector2(200, 300)

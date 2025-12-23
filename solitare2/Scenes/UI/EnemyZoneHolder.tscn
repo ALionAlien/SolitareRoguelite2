@@ -1,16 +1,23 @@
-[gd_scene load_steps=2 format=3 uid="uid://c84231ksxshww"]
+[gd_scene load_steps=3 format=3 uid="uid://c84231ksxshww"]
 
+[ext_resource type="Script" uid="uid://cuagq8jxtnsat" path="res://Scenes/UI/zone_holder.gd" id="1_fuxim"]
 [ext_resource type="PackedScene" uid="uid://coeeut3xfeufn" path="res://Scenes/UI/enemy_zone.tscn" id="1_j1xtb"]
 
-[node name="NemyZoneHolder" type="Control"]
+[node name="NemyZoneHolder" type="Control" node_paths=PackedStringArray("zone", "margin")]
 custom_minimum_size = Vector2(140.805, 289.6)
 layout_mode = 3
 anchors_preset = 13
 anchor_left = 0.5
 anchor_right = 0.5
 anchor_bottom = 1.0
+offset_left = -70.4025
+offset_right = 70.4025
 grow_horizontal = 2
 grow_vertical = 2
+script = ExtResource("1_fuxim")
+zone = NodePath("MarginContainer/Control/EnemyZone")
+margin = NodePath("MarginContainer")
+metadata/_custom_type_script = "uid://cuagq8jxtnsat"
 
 [node name="MarginContainer" type="MarginContainer" parent="."]
 layout_mode = 1
